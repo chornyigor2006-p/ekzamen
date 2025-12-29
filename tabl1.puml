@@ -1,0 +1,44 @@
+@startuml
+class org.example.WeatherProxy {
+- RealWeatherStation realStation
+- String cachedData
+- long lastFetchTime
+- {static} long CACHE_EXPIRATION
++ String getWeatherData()
+}
+
+
+interface org.example.WeatherSource {
+~ String getWeatherData()
+}
+
+interface org.example.Observer {
+~ void update(String)
+}
+
+class org.example.Main {
++ {static} void main(String[])
+}
+
+class org.example.WeatherApp {
+- String name
++ void update(String)
+}
+
+
+class org.example.RealWeatherStation {
+- List<Observer> observers
+- String lastWeather
++ void addObserver(Observer)
++ void setWeather(String)
+- void notifyObservers()
++ String getWeatherData()
+}
+
+
+
+
+org.example.WeatherSource <|.. org.example.WeatherProxy
+org.example.Observer <|.. org.example.WeatherApp
+org.example.WeatherSource <|.. org.example.RealWeatherStation
+@enduml
